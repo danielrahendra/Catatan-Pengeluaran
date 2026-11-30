@@ -38,7 +38,7 @@ code,td{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.84rem}
 .ch .row{flex-wrap:wrap;justify-content:flex-end}
 
 /* tab */
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:20px 0;background:var(--paper);padding:4px;border-radius:14px;border:1px solid var(--ln)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:20px 0;background:var(--paper);padding:4px;border-radius:14px;border:1px solid var(--ln)}
 nav button{border:0;background:transparent;color:var(--mu);font:inherit;font-weight:600;font-size:.9rem;min-height:42px;padding:6px 4px;border-radius:10px;cursor:pointer;transition:background .15s,color .15s}
 nav button:hover{background:var(--acbg);color:var(--ac)}
 nav button.on{background:var(--ac);color:var(--acon)}
@@ -144,8 +144,9 @@ code{background:var(--acbg);color:var(--ink);padding:2px 7px;border-radius:6px;d
 
 /* tata letak */
 #catat{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:720px){.w{padding:32px 28px 64px}h1{font-size:2rem}.card{padding:22px}nav{width:max-content;grid-template-columns:repeat(4,auto)}nav button{padding:6px 20px;font-size:.95rem}.acts{grid-template-columns:1fr 1fr}.drow{grid-template-columns:1fr 220px auto}}
-@media (min-width:900px){#catat{grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-areas:"form list" "kpi list" "sum list";grid-template-rows:auto auto 1fr;gap:18px 22px;align-items:start}#fm{grid-area:form}#kpi{grid-area:kpi}#smc{grid-area:sum}#lsc{grid-area:list;position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;min-height:0}#list{overflow:auto;min-height:180px;padding-right:4px}}
+@media (min-width:720px){.w{padding:32px 28px 64px}h1{font-size:2rem}.card{padding:22px}nav{width:max-content;grid-template-columns:repeat(5,auto)}nav button{padding:6px 18px;font-size:.95rem}.acts{grid-template-columns:1fr 1fr}.drow{grid-template-columns:1fr 220px auto}}
+@media (min-width:900px){#catat{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"form kpi" "form sum";grid-template-rows:auto 1fr;gap:18px 22px;align-items:start}#fm{grid-area:form}#kpi{grid-area:kpi}#smc{grid-area:sum}}
+@media (max-width:560px){nav{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}nav button{font-size:.82rem}}
 @media (max-width:700px){.filters{grid-template-columns:1fr 1fr}.filters input[type=search]{grid-column:1/-1}}
 @media (max-width:380px){.kpis b{font-size:1.15rem}.b,.b.s{grid-template-columns:minmax(80px,100px) 1fr auto}.tag{font-size:.86rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -170,7 +171,7 @@ code{background:var(--acbg);color:var(--ink);padding:2px 7px;border-radius:6px;d
 </section>
 
 <nav id="tabs" hidden>
-<button type="button" data-t="catat" class="on">Catat</button><button type="button" data-t="calc">Cara kerja</button><button type="button" data-t="eval">Evaluasi</button><button type="button" data-t="data">Data latih</button>
+<button type="button" data-t="catat" class="on">Catat</button><button type="button" data-t="riwayat">Riwayat</button><button type="button" data-t="calc">Cara kerja</button><button type="button" data-t="eval">Evaluasi</button><button type="button" data-t="data">Data latih</button>
 </nav>
 
 <section id="catat" hidden>
@@ -183,9 +184,12 @@ code{background:var(--acbg);color:var(--ink);padding:2px 7px;border-radius:6px;d
 </div>
 <div class="kpis" id="kpi"></div>
 <div class="card" id="smc"><div class="ch"><h2>Ringkasan</h2><select id="per" aria-label="Periode" style="width:auto;min-height:38px;font-size:.88rem"><option value="all">Semua</option><option value="month">Bulan ini</option><option value="week">7 hari terakhir</option><option value="day">Hari ini</option></select></div><div id="sum"></div><div class="budget-box"><h2>Anggaran bulan ini</h2><div class="row"><input id="budgetAmount" type="number" min="0" step="1000" placeholder="Contoh: 1500000" aria-label="Anggaran bulanan"><button class="btn g" id="saveBudget" type="button">Simpan</button></div><p class="hint" id="budgetStatus" aria-live="polite">Anggaran disimpan di perangkat ini.</p><div class="budget-track" aria-hidden="true"><i id="budgetBar"></i></div></div></div>
-<div class="card" id="lsc"><div class="ch"><h2>Daftar pengeluaran</h2><div class="row"><select id="listSort" aria-label="Urutan pengeluaran" style="width:auto;min-height:38px;font-size:.88rem"><option value="desc">Terbaru dulu</option><option value="asc">Terlama dulu</option></select><button class="btn g sm" id="importExcel" type="button">Impor Excel</button><button class="btn g sm" id="exportExcel" type="button">Ekspor Excel</button></div></div><input id="excelFile" type="file" accept=".xlsx,.xls" hidden><div class="filters"><input id="searchHistory" type="search" placeholder="Cari catatan, keterangan..." aria-label="Cari pengeluaran"><select id="filterCategory" aria-label="Filter kategori"><option value="">Semua kategori</option></select><select id="filterPayment" aria-label="Filter metode pembayaran"><option value="">Semua metode</option><option>Tunai</option><option>QRIS</option><option>Transfer</option><option>E-wallet</option><option>Debit</option><option>Paylater</option></select><input id="filterFrom" type="date" aria-label="Tanggal mulai"><input id="filterTo" type="date" aria-label="Tanggal akhir"></div><div id="list"></div><p class="hint">Pengeluaran terbaru ditampilkan lebih dulu. Gunakan filter untuk mencari catatan.</p></div>
+
 </section>
 
+<section id="riwayat" hidden>
+<div class="card" id="lsc"><div class="ch"><h2>Daftar pengeluaran</h2><div class="row"><select id="listSort" aria-label="Urutan pengeluaran" style="width:auto;min-height:38px;font-size:.88rem"><option value="desc">Terbaru dulu</option><option value="asc">Terlama dulu</option></select><button class="btn g sm" id="importExcel" type="button">Impor Excel</button><button class="btn g sm" id="exportExcel" type="button">Ekspor Excel</button></div></div><input id="excelFile" type="file" accept=".xlsx,.xls" hidden><div class="filters"><input id="searchHistory" type="search" placeholder="Cari catatan, keterangan..." aria-label="Cari pengeluaran"><select id="filterCategory" aria-label="Filter kategori"><option value="">Semua kategori</option></select><select id="filterPayment" aria-label="Filter metode pembayaran"><option value="">Semua metode</option><option>Tunai</option><option>QRIS</option><option>Transfer</option><option>E-wallet</option><option>Debit</option><option>Paylater</option></select><input id="filterFrom" type="date" aria-label="Tanggal mulai"><input id="filterTo" type="date" aria-label="Tanggal akhir"></div><div id="list"></div><p class="hint">Pengeluaran terbaru ditampilkan lebih dulu. Gunakan filter untuk mencari catatan.</p></div>
+</section>
 <section id="calc" hidden><div class="card" id="calcbox"></div></section>
 <section id="eval" hidden><div class="card" id="evalbox"></div></section>
 <section id="data" hidden>
@@ -460,7 +464,7 @@ function openEdit(id){var e=exps.find(function(x){return String(x.id)===String(i
 function closeEdit(){$("editModal").hidden=true;editingExpenseId=null}
 $("editClose").onclick=closeEdit;$("editCancel").onclick=closeEdit;$("editModal").onclick=function(e){if(e.target===$("editModal"))closeEdit()};
 $("editForm").onsubmit=async function(e){e.preventDefault();if(!currentUser||editingExpenseId===null)return;var amountValue=Number($("editAmount").value),dateValue=new Date($("editDate").value);if(!$("editText").value.trim()||!Number.isFinite(amountValue)||amountValue<0||isNaN(dateValue.getTime())){$("editMessage").textContent="Periksa kembali catatan, jumlah, dan tanggal.";return}var save=$("editSave");save.disabled=true;var id=editingExpenseId,{error}=await db.from("expenses").update({description:$("editText").value.trim(),amount:Math.round(amountValue),occurred_at:dateValue.toISOString(),category:$("editCategory").value,payment_method:$("editPayment").value,note:$("editNote").value.trim()}).eq("id",id).eq("user_id",currentUser.id);save.disabled=false;if(error){$("editMessage").textContent="Perubahan gagal disimpan: "+error.message;return}var x=exps.find(function(v){return String(v.id)===String(id)});if(x){x.text=$("editText").value.trim();x.amt=Math.round(amountValue);x.ts=dateValue.getTime();x.cat=$("editCategory").value;x.pm=$("editPayment").value;x.note=$("editNote").value.trim()}closeEdit();renderAll();toast("Catatan diperbarui.","ok")};
-$("saveBudget").onclick=function(){if(!currentUser)return;var raw=$("budgetAmount").value.trim();if(!raw){monthlyBudget=0;localStorage.removeItem(budgetKey());renderBudget();toast("Anggaran dihapus.","ok");return}var amountValue=Number(raw);if(!Number.isFinite(amountValue)||amountValue<=0){toast("Masukkan anggaran lebih dari nol.","err");return}monthlyBudget=Math.round(amountValue);sv(budgetKey(),monthlyBudget);renderBudget();toast("Anggaran bulanan disimpan di perangkat ini.","ok")};function showApp(signedIn){$("authbox").hidden=signedIn;$("tabs").hidden=!signedIn;$("catat").hidden=!signedIn;$("userbar").hidden=!signedIn;$("who").textContent=currentUser?currentUser.email:"";if(signedIn)loadBudget();else{monthlyBudget=0;$("budgetAmount").value="";["calc","eval","data"].forEach(function(id){$(id).hidden=true;});Array.prototype.forEach.call($("tabs").children,function(b,i){b.className=i?"":"on"});exps=[];renderAll();}}
+$("saveBudget").onclick=function(){if(!currentUser)return;var raw=$("budgetAmount").value.trim();if(!raw){monthlyBudget=0;localStorage.removeItem(budgetKey());renderBudget();toast("Anggaran dihapus.","ok");return}var amountValue=Number(raw);if(!Number.isFinite(amountValue)||amountValue<=0){toast("Masukkan anggaran lebih dari nol.","err");return}monthlyBudget=Math.round(amountValue);sv(budgetKey(),monthlyBudget);renderBudget();toast("Anggaran bulanan disimpan di perangkat ini.","ok")};function showApp(signedIn){$("authbox").hidden=signedIn;$("tabs").hidden=!signedIn;$("catat").hidden=!signedIn;$("riwayat").hidden=true;$("userbar").hidden=!signedIn;$("who").textContent=currentUser?currentUser.email:"";if(signedIn)loadBudget();else{monthlyBudget=0;$("budgetAmount").value="";["riwayat","calc","eval","data"].forEach(function(id){$(id).hidden=true;});Array.prototype.forEach.call($("tabs").children,function(b,i){b.className=i?"":"on"});exps=[];renderAll();}}
 $("auth-signup").onclick=function(){var email=$("auth-email").value.trim(),password=$("auth-password").value;if(!email||!password){setMsg("Isi email dan kata sandi dulu.","err");return;}return authBusy(this,"Mendaftar…",async function(){var r=await db.auth.signUp({email:email,password:password});if(r.error)setMsg(idErr(r.error.message),"err");else setMsg("Cek email untuk konfirmasi, lalu masuk.","ok");});};
 $("auth-signin").onclick=function(){var email=$("auth-email").value.trim(),password=$("auth-password").value;if(!email||!password){setMsg("Isi email dan kata sandi dulu.","err");return;}return authBusy(this,"Memproses…",async function(){var r=await db.auth.signInWithPassword({email:email,password:password});if(r.error)setMsg(idErr(r.error.message),"err");else setMsg("Berhasil masuk.","ok");});};
 $("auth-form").onsubmit=function(e){e.preventDefault()};
@@ -487,7 +491,7 @@ $("reset").onclick=async function(){
 };
 $("tabs").onclick=function(e){
   var t=e.target.getAttribute("data-t");if(!t)return;
-  ["catat","calc","eval","data"].forEach(function(s){$(s).hidden=s!==t});
+  ["catat","riwayat","calc","eval","data"].forEach(function(s){$(s).hidden=s!==t});
   Array.prototype.forEach.call($("tabs").children,function(b){b.className=b===e.target?"on":""});
   if(t==="eval")renderEval();if(t==="calc")renderCalc();if(t==="data")renderData();
 };
