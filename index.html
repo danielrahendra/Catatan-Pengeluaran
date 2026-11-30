@@ -291,6 +291,10 @@ var MORE3={
 'Lainnya':'bayar denda keterlambatan|biaya pengurusan dokumen|bayar biaya notaris|biaya kirim paket dokumen|bayar denda perpustakaan|biaya kehilangan kartu|bayar biaya legalisir dokumen|biaya administrasi tidak terduga|ongkos pindahan rumah|bayar jasa tukang|uang tip kurir|biaya perbaikan barang rusak|bayar denda parkir|biaya pembuatan surat|biaya fotokopi dokumen resmi|bayar biaya pendaftaran layanan|uang ganti barang teman|biaya jasa antar barang|biaya penitipan barang|pengeluaran tak terduga lainnya'
 };
 CATS.forEach(function(c){(MORE3[c]||'').split('|').forEach(function(t){if(t&&!BASE.some(function(b){return b[0]===t}))BASE.push([t,c])})});
+var MORE4={
+'Tagihan':'paket kuota|paket kuota internet|kuota data|kuota internet bulanan|paket data bulanan|paket internet bulanan|beli paket data|isi ulang kuota|isi ulang paket internet|paket data seluler|kuota telkomsel|kuota xl|kuota indosat|kuota tri|voucher kuota internet|beli kuota internet|isi kuota bulanan|paket internet rumah|paket data operator|pembelian kuota internet'
+};
+CATS.forEach(function(c){(MORE4[c]||'').split('|').forEach(function(t){if(t&&!BASE.some(function(b){return b[0]===t}))BASE.push([t,c])})});
 var CTX={
 'Makan & Minum':'kantin|warteg|cafe|resto|delivery|go food|grab food|bareng teman|kenyang|lapar',
 'Transport':'gojek|grab|maxim|bandara|stasiun|terminal|pulang pergi|berangkat|perjalanan|macet',
@@ -298,10 +302,10 @@ var CTX={
 'Pendidikan':'semester|kuliah|mata kuliah|kampus|perkuliahan|akademik|dosen|mahasiswa',
 'Belanja':'shopee|tokopedia|lazada|indomaret|alfamart|supermarket|pasar|bulanan|mingguan',
 'Kesehatan':'apotek|klinik|dokter|rumah sakit|puskesmas|sakit|kimia farma|sehat',
-'Tagihan':'bulanan|jatuh tempo|tiap bulan|autodebet|rutin|wajib|tenggat',
+'Tagihan':'bulanan|jatuh tempo|tiap bulan|autodebet|rutin|wajib|tenggat|kuota|pulsa|provider|operator|internet|telkomsel|indosat|paket data',
 'Sosial & Donasi':'teman|angkatan|keluarga|tetangga|acara|bersama|kelas|undangan',
 'Elektronik':'gaming|wireless|bluetooth|second|original|toko komputer|service center|garansi',
-'Game':'diamond|voucher|akun|online|event|skin|mobile|kuota',
+'Game':'diamond|voucher|akun|online|event|skin|mobile|console|rank|game online|turnamen',
 'Tugas & Proyek':'tugas|kelompok|praktikum|proyek|laporan|presentasi|deadline|dosen',
 'Penampilan':'warna|ukuran|model|kekinian|thrift|distro|mall|original',
 'Rumah Tangga':'rumah|kos|dapur|kamar mandi|stok|habis|kebutuhan',
@@ -353,12 +357,16 @@ function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catc
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 var extra=ld("nb_extra",[]),exps=[],M,last=null,loading=false,monthlyBudget=0,editingExpenseId=null,pendingImportRows=[];
+function trainingKey(text){return tok0(text).join(" ")}
+function compactExtra(){var latest=Object.create(null);extra.forEach(function(x){var key=trainingKey(x[0]);if(key)latest[key]=x});extra=Object.keys(latest).map(function(k){return latest[k]});sv("nb_extra",extra)}
+function saveExtraExample(text,category){var key=trainingKey(text);if(!key)return;extra=extra.filter(function(x){return trainingKey(x[0])!==key});extra.push([text,category]);sv("nb_extra",extra);retrain()}
+compactExtra();
 var SKEL='<div class="sk"></div><div class="sk"></div><div class="sk s"></div>';
 var tt;function toast(m,k){var e=$("toast");e.textContent=m;e.className="show "+(k||"");clearTimeout(tt);tt=setTimeout(function(){e.className=""},k==="err"?6000:2800)}
 function idErr(m){m=String(m||"");if(/invalid login/i.test(m))return"Email atau kata sandi salah.";if(/not confirmed/i.test(m))return"Email belum dikonfirmasi. Cek kotak masukmu.";if(/already registered/i.test(m))return"Email ini sudah terdaftar. Silakan masuk.";if(/at least 6/i.test(m))return"Kata sandi minimal 6 karakter.";if(/rate limit|too many/i.test(m))return"Terlalu banyak percobaan. Coba lagi beberapa saat lagi.";if(/fetch|network/i.test(m))return"Tidak bisa terhubung. Periksa koneksi internetmu.";return m}
 function setMsg(t,k){var m=$("auth-message");m.textContent=t;m.className="hint"+(k?" "+k:"")}
 async function authBusy(btn,label,fn){var o=btn.textContent;["auth-signin","auth-signup"].forEach(function(i){$(i).disabled=true});btn.textContent=label;setMsg("");try{await fn()}catch(e){setMsg(idErr(e.message),"err")}finally{["auth-signin","auth-signup"].forEach(function(i){$(i).disabled=false});btn.textContent=o}}
-function all(){var e=[];extra.forEach(function(x){for(var k=0;k<5;k++)e.push(x)});return BASE.concat(AUG,e)}
+function all(){var e=[];extra.forEach(function(x){for(var k=0;k<20;k++)e.push(x)});return BASE.concat(AUG,e)}
 function retrain(){M=train(all())}
 retrain();
 
@@ -422,9 +430,9 @@ function renderEval(){
   $("evalbox").innerHTML=h;
 }
 function renderData(){
-  var n={},trainTotal=BASE.length+AUG.length+extra.length*5;CATS.forEach(function(c){n[c]=0});BASE.concat(extra).forEach(function(x){n[x[1]]++});
+  var n={},trainTotal=BASE.length+AUG.length+extra.length*20;CATS.forEach(function(c){n[c]=0});BASE.concat(extra).forEach(function(x){n[x[1]]++});
   var mx=Math.max.apply(null,CATS.map(function(c){return n[c]}));
-  $("dstat").innerHTML='<p class="mu" style="margin-top:0"><b>'+trainTotal.toLocaleString("id-ID")+' baris data dipakai model.</b> Termasuk '+BASE.length.toLocaleString("id-ID")+' frasa dasar, '+AUG.length.toLocaleString("id-ID")+' variasi kalimat, dan '+extra.length.toLocaleString("id-ID")+' koreksi pengguna yang diberi bobot 5x.</p>'+CATS.map(function(c,i){return'<div class="b"><span>'+c+'</span><div class="tr"><i style="width:'+(n[c]/mx*100)+'%;background:'+CC[i]+'"></i></div><em>'+n[c]+'</em></div>'}).join("");
+  $("dstat").innerHTML='<p class="mu" style="margin-top:0"><b>'+trainTotal.toLocaleString("id-ID")+' baris data dipakai model.</b> Termasuk '+BASE.length.toLocaleString("id-ID")+' frasa dasar, '+AUG.length.toLocaleString("id-ID")+' variasi kalimat, dan '+extra.length.toLocaleString("id-ID")+' koreksi pengguna yang diberi bobot 20x.</p>'+CATS.map(function(c,i){return'<div class="b"><span>'+c+'</span><div class="tr"><i style="width:'+(n[c]/mx*100)+'%;background:'+CC[i]+'"></i></div><em>'+n[c]+'</em></div>'}).join("");
 }
 function renderAll(){renderRes();renderKpi();renderSum();renderList();renderCalc();renderData()}
 
@@ -483,7 +491,7 @@ db.auth.onAuthStateChange(function(_event,session){currentUser=session?session.u
 async function addExp(){var t=$("in").value.trim();if(!t||!currentUser)return;var bt=$("add");bt.disabled=true;bt.textContent="Menyimpan…";var r=score(M,t);var {error}=await db.from("expenses").insert({user_id:currentUser.id,occurred_at:new Date(ts()).toISOString(),description:t,amount:amount(t),category:CATS[best(r)],payment_method:$("pm").value,note:$("note").value.trim()});bt.disabled=false;bt.textContent="Catat";if(error){toast("Gagal menyimpan: "+error.message,"err");return;}last={t:t,r:r};$("in").value="";$("note").value="";setNow();await loadExpenses();toast("Pengeluaran tercatat.","ok");$("in").focus();}
 $("add").onclick=addExp;
 $("in").onkeydown=function(e){if(e.key==="Enter")addExp()};
-$("list").onchange=async function(e){var id=Number(e.target.getAttribute("data-id"));if(!id||!currentUser)return;var x=exps.find(function(v){return v.id===id;});if(!x)return;var old=x.cat,{error}=await db.from("expenses").update({category:e.target.value}).eq("id",id).eq("user_id",currentUser.id);if(error){toast("Gagal mengubah kategori: "+error.message,"err");e.target.value=old;return;}x.cat=e.target.value;toast("Kategori diubah. Model belajar dari koreksimu.","ok");extra.push([x.text,x.cat]);sv("nb_extra",extra);retrain();renderKpi();renderSum();renderList();renderData();};
+$("list").onchange=async function(e){var id=Number(e.target.getAttribute("data-id"));if(!id||!currentUser)return;var x=exps.find(function(v){return v.id===id;});if(!x)return;var old=x.cat,{error}=await db.from("expenses").update({category:e.target.value}).eq("id",id).eq("user_id",currentUser.id);if(error){toast("Gagal mengubah kategori: "+error.message,"err");e.target.value=old;return;}x.cat=e.target.value;toast("Kategori diubah. Model belajar dari koreksimu.","ok");saveExtraExample(x.text,x.cat);renderKpi();renderSum();renderList();renderData();};
 $("list").onclick=async function(e){var edit=e.target.getAttribute("data-edit");if(edit){openEdit(edit);return}var id=Number(e.target.getAttribute("data-del"));if(!id||!currentUser)return;if(!confirm("Hapus catatan pengeluaran ini? Tindakan ini tidak dapat dibatalkan."))return;var {error}=await db.from("expenses").delete().eq("id",id).eq("user_id",currentUser.id);if(error){toast("Gagal menghapus: "+error.message,"err");return;}exps=exps.filter(function(v){return v.id!==id;});renderKpi();renderSum();renderList();toast("Catatan dihapus.","ok");};
 $("listSort").onchange=renderList;
 $("filterCategory").innerHTML='<option value="">Semua kategori</option>'+CATS.map(function(c){return'<option>'+esc(c)+'</option>'}).join("");
@@ -491,7 +499,7 @@ $("filterCategory").innerHTML='<option value="">Semua kategori</option>'+CATS.ma
 $("dc").innerHTML=opts(CATS[0]);
 $("dadd").onclick=function(){
   var t=$("dt").value.trim();if(!t)return;
-  extra.push([t,$("dc").value]);sv("nb_extra",extra);retrain();$("dt").value="";renderData();
+  saveExtraExample(t,$("dc").value);$("dt").value="";renderData();
 };
 $("reset").onclick=async function(){
   if(!currentUser||!confirm("Hapus semua catatan akun ini dan data latih tambahan di browser ini?"))return;
