@@ -13,8 +13,8 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
-.w{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
+.w{max-width:1240px;margin:0 auto;padding:28px 30px 72px}
 h1{font-size:1.7rem;line-height:1.1;margin:0;letter-spacing:-.03em;font-weight:800}
 h2{font-size:1.1rem;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
 p{margin:0 0 10px}
@@ -28,22 +28,30 @@ button:disabled,input:disabled,select:disabled{cursor:not-allowed}
 /* header */
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
-.logo{flex:none;width:46px;height:46px;border-radius:12px;background:var(--ac);color:var(--acon);display:grid;place-items:center;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.logo{flex:none;width:42px;height:42px;border:1px solid var(--ln);border-radius:9px;color:var(--ac);display:grid;place-items:center}
+.logo svg{width:23px;height:23px;display:block}
 .tag{margin:2px 0 0;font-size:.92rem;max-width:52ch}
 .who{display:flex;align-items:center;gap:10px;min-width:0;font-size:.88rem}
 .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
 
 /* kartu */
-.card{background:var(--paper);border:1px solid var(--ln);border-radius:14px;padding:18px;box-shadow:var(--sh);min-width:0;transition:border-color .18s}
+.card{background:var(--paper);border:1px solid var(--ln);border-radius:10px;padding:18px;box-shadow:var(--sh);min-width:0;transition:border-color .18s}
+#fm.card{grid-area:form;padding:24px;background:var(--paper);border-left:3px solid var(--ac);border-radius:2px 10px 10px 2px}
+#smc.card{grid-area:sum;padding:0;background:transparent;border:0;border-radius:0}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .ch h2{margin:0}
 .ch .row{flex-wrap:wrap;justify-content:flex-end}
 
 /* tab */
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:20px 0;background:var(--paper);padding:4px;border-radius:12px;border:1px solid var(--ln)}
-nav button{border:0;background:transparent;color:var(--mu);font:inherit;font-weight:600;font-size:.9rem;min-height:44px;padding:6px 4px;border-radius:10px;cursor:pointer;transition:background .15s,color .15s,transform .15s}
-nav button:hover{background:var(--acbg);color:var(--ac)}
-nav button.on{background:var(--ac);color:var(--acon)}
+nav{display:flex;align-items:center;gap:26px;margin:24px 0 30px;padding:0;border:0;border-bottom:1px solid var(--ln);background:transparent;border-radius:0}
+nav button{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--mu);font:inherit;font-weight:600;font-size:.88rem;min-height:44px;padding:8px 2px 10px;border-radius:0;cursor:pointer;transition:color .15s,border-color .15s}
+nav button:hover{background:transparent;color:var(--ac)}
+nav button.on{background:transparent;color:var(--ink);border-bottom-color:var(--ac)}
+
+.workspace-head{grid-area:head;display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:2px}
+.workspace-head h2{font-size:1.45rem;margin:2px 0 0;letter-spacing:-.025em}
+.eyebrow{margin:0;color:var(--ac);font-size:.7rem;line-height:1.2;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.month-mark{color:var(--mu);font:500 .82rem/1.4 "IBM Plex Mono",ui-monospace,monospace;text-align:right}
 
 /* form */
 label,.lb{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px}
@@ -82,7 +90,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer
 .warn{background:var(--wabg);color:var(--wa);padding:10px 12px;border-radius:10px;font-size:.88rem;margin:12px 0 0}
 
 /* hasil prediksi */
-#res{margin-top:16px;padding:14px 16px;background:var(--bg);border-radius:14px}
+#res{margin-top:18px;padding:14px 0 0;background:transparent;border-top:1px solid var(--ln);border-radius:0}
 .big{font-size:1.35rem;font-weight:800;margin:4px 0 12px;letter-spacing:-.02em}
 .big span{display:inline-block;background:var(--acbg);color:var(--ac);font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:6px;margin-left:8px;vertical-align:middle}
 .b{display:grid;grid-template-columns:minmax(90px,130px) 1fr 44px;gap:10px;align-items:center;font-size:.9rem;margin:8px 0;line-height:1.25}
@@ -92,22 +100,21 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer
 .tr i{display:block;height:100%;border-radius:5px}
 
 /* ringkasan angka */
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpis>div{background:var(--paper);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;min-width:0;box-shadow:var(--sh)}
-.kpis>div:nth-child(2){background:var(--ac);border-color:var(--ac);color:var(--acon)}
-.kpis>div:nth-child(2) small{color:inherit;opacity:.85}
-.kpis>div:last-child{grid-column:1/-1}
-.kpis small{display:block;font-size:.82rem;font-weight:500}
-.kpis b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpis{grid-area:kpi;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:13px 0}
+.kpis>div{min-width:0;padding:3px 18px}
+.kpis>div:first-child{padding-left:0}
+.kpis>div+div{border-left:1px solid var(--ln)}
+.kpis small{display:block;margin-bottom:4px;color:var(--mu);font-size:.72rem;font-weight:600;letter-spacing:.035em}
+.kpis b{display:block;font:500 1.12rem/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:-.04em;overflow-wrap:anywhere}
 .tot{display:flex;justify-content:space-between;gap:10px;font-weight:700;border-top:1px solid var(--ln);margin-top:12px;padding-top:12px}
-.chart-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:10px;padding:4px 0}
-.donut{width:min(100%,220px);margin:auto}
-.donut svg{display:block;width:100%;height:auto;overflow:visible}
-.pie-legend{display:grid;gap:7px;max-height:230px;overflow:auto;padding:4px}
-.pie-item{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:.82rem}
-.pie-dot{width:10px;height:10px;border-radius:50%}
-.pie-name{min-width:0;overflow-wrap:anywhere;font-weight:600}
-.pie-value{text-align:right;font-variant-numeric:tabular-nums;color:var(--mu);white-space:nowrap}
+.spend-list{display:grid;gap:13px;padding:8px 0 2px}
+.spend-row{min-width:0}
+.spend-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:5px}
+.spend-name{min-width:0;overflow-wrap:anywhere;font-size:.84rem;font-weight:600}
+.spend-amount{flex:none;color:var(--mu);font:500 .78rem/1.3 "IBM Plex Mono",ui-monospace,monospace}
+.spend-track{height:5px;background:var(--ln);border-radius:1px;overflow:hidden}
+.spend-track i{display:block;height:100%;min-width:2px;background:var(--ac);border-radius:1px}
+.spend-share{margin-top:3px;color:var(--mu);font-size:.7rem;font-variant-numeric:tabular-nums}
 
 /* daftar */
 .dh{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;font-weight:600;color:var(--mu);padding:16px 0 6px}
@@ -133,10 +140,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer
 .sc{overflow-x:auto;margin:10px 0;max-width:100%}
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .filters .field:first-child{grid-column:1/-1}
-.budget-box{border-top:1px solid var(--ln);margin-top:16px;padding-top:14px}
+.budget-box{border-top:1px solid var(--ln);margin-top:24px;padding-top:18px}
+.budget-box h2{font-size:1rem;margin-bottom:12px}
 .budget-box .row{align-items:center}
 .budget-box .row input{max-width:220px}
-.budget-track{height:10px;background:var(--ln);border-radius:8px;overflow:hidden;margin-top:8px}
+.budget-track{height:6px;background:var(--ln);border-radius:1px;overflow:hidden;margin-top:8px}
 .budget-track i{display:block;height:100%;width:0;background:var(--ac);border-radius:inherit;transition:width .2s}
 .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(22,29,22,.58)}
 .modal[hidden]{display:none}
@@ -163,19 +171,19 @@ code{background:var(--acbg);color:var(--ink);padding:2px 7px;border-radius:6px;d
 #toast.ok{background:var(--ok);color:var(--acon)}
 
 /* tata letak */
-#catat{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:720px){.w{padding:32px 28px 64px}h1{font-size:2rem}.card{padding:22px}nav{width:max-content;grid-template-columns:repeat(5,auto)}nav button{padding:6px 18px;font-size:.95rem}.acts{grid-template-columns:1fr 1fr}.drow{grid-template-columns:1fr 220px auto}}
-@media (min-width:900px){#catat{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"form kpi" "form sum";grid-template-rows:auto 1fr;gap:18px 22px;align-items:start}#fm{grid-area:form}#kpi{grid-area:kpi}#smc{grid-area:sum}}
-@media (max-width:560px){nav{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}nav button{font-size:.82rem}}
+#catat{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "kpi" "form" "sum"}
+@media (min-width:720px){.w{padding:38px 34px 72px}h1{font-size:2rem}.card{padding:22px}nav{width:100%}.acts{grid-template-columns:1fr 1fr}.drow{grid-template-columns:1fr 220px auto}}
+@media (min-width:900px){#catat{grid-template-columns:minmax(0,1.2fr) minmax(330px,.8fr);grid-template-areas:"head head" "kpi kpi" "form sum";gap:22px 48px;align-items:start}#fm{grid-area:form}#kpi{grid-area:kpi}#smc{grid-area:sum}}
+@media (max-width:700px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;width:100%;margin:18px 0 24px}nav button{font-size:.82rem;text-align:left}.workspace-head h2{font-size:1.25rem}.kpis>div{padding:3px 10px}.kpis>div:first-child{padding-left:0}.kpis b{font-size:.92rem}#fm.card{padding:18px}.meta .field:first-child{grid-column:1/-1}.spend-amount{font-size:.7rem}}
 @media (max-width:700px){.filters{grid-template-columns:1fr 1fr}.filters .field:first-child{grid-column:1/-1}}
-@media (max-width:380px){.kpis b{font-size:1.15rem}.b,.b.s{grid-template-columns:minmax(80px,100px) 1fr auto}.tag{font-size:.86rem}.chart-layout{grid-template-columns:minmax(110px,.9fr) minmax(0,1.1fr);gap:4px}.pie-item{font-size:.76rem}}
+@media (max-width:380px){.w{padding-left:18px;padding-right:18px}.brand{gap:10px}.tag{font-size:.82rem}.who{width:100%;justify-content:flex-end}.b,.b.s{grid-template-columns:minmax(80px,100px) 1fr auto}.month-mark{font-size:.72rem}.kpis small{font-size:.65rem}.kpis b{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="w">
 <header class="top">
-<div class="brand"><span class="logo" aria-hidden="true">Rp</span><div><h1>Catat Duit</h1><p class="mu tag">Tulis pengeluaranmu seperti chat. Kategorinya ditebak otomatis dengan Naive Bayes.</p></div></div>
+<div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.75h14v16.5H6.5A2.5 2.5 0 0 0 4 22V5a1.25 1.25 0 0 1 1-1.25Z"/><path d="M4 6v14.5M8.5 8h6M8.5 11.5h7M8.5 15h4"/></svg></span><div><h1>Catat Duit</h1><p class="mu tag">Catatan pengeluaran dengan kategori otomatis.</p></div></div>
 <div class="who" id="userbar" hidden><span id="who" class="mu"></span><button class="btn g sm" id="auth-signout" type="button">Keluar</button></div>
 </header>
 
@@ -196,15 +204,16 @@ code{background:var(--acbg);color:var(--ink);padding:2px 7px;border-radius:6px;d
 </nav>
 
 <section id="catat" hidden>
+<div class="workspace-head"><div><p class="eyebrow">Buku kas</p><h2>Ringkasan pengeluaran</h2></div><time class="month-mark" id="monthMark"></time></div>
+<div class="kpis" id="kpi"></div>
 <div class="card" id="fm">
 <label for="in">Catat pengeluaran</label>
-<div class="row"><input type="text" id="in" placeholder="nasi goreng 15rb" autocomplete="off"><button class="btn" id="add" type="button">Catat</button></div>
+<div class="row"><input type="text" id="in" placeholder="Contoh: nasi goreng 15rb" autocomplete="off"><button class="btn" id="add" type="button">Catat</button></div>
 <div class="meta"><div class="field"><label for="dtm">Tanggal dan jam</label><input type="datetime-local" id="dtm"></div><div class="field"><label for="pm">Metode pembayaran</label><select id="pm"><option>Tunai</option><option>QRIS</option><option>Transfer</option><option>E-wallet</option><option>Debit</option><option>Paylater</option></select></div><div class="field"><label for="note">Catatan (opsional)</label><input type="text" id="note" autocomplete="off"></div></div>
 <p class="hint">Nominal bisa ditulis 15rb, 15k, 15000, atau 1,5jt. Ubah tanggal dan jam kalau mencatat pengeluaran kemarin.</p>
 <div id="res"></div>
 </div>
-<div class="kpis" id="kpi"></div>
-<div class="card" id="smc"><div class="ch"><h2>Ringkasan</h2><div class="period"><label for="per">Periode</label><select id="per" style="width:auto;min-height:44px;font-size:.88rem"><option value="all">Semua</option><option value="month">Bulan ini</option><option value="week">7 hari terakhir</option><option value="day">Hari ini</option></select></div></div><div id="sum"></div><div class="budget-box"><h2>Anggaran bulan ini</h2><label for="budgetAmount">Batas pengeluaran bulanan</label><div class="row"><input id="budgetAmount" type="number" min="0" step="1000" placeholder="Contoh: 1500000"><button class="btn g" id="saveBudget" type="button">Simpan</button></div><p class="hint" id="budgetStatus" aria-live="polite">Anggaran disimpan di perangkat ini.</p><div class="budget-track" aria-hidden="true"><i id="budgetBar"></i></div></div></div>
+<div class="card" id="smc"><div class="ch"><h2>Per kategori</h2><div class="period"><label for="per">Periode</label><select id="per" style="width:auto;min-height:44px;font-size:.88rem"><option value="all">Semua</option><option value="month">Bulan ini</option><option value="week">7 hari terakhir</option><option value="day">Hari ini</option></select></div></div><div id="sum"></div><div class="budget-box"><h2>Anggaran bulan ini</h2><label for="budgetAmount">Batas pengeluaran bulanan</label><div class="row"><input id="budgetAmount" type="number" min="0" step="1000" placeholder="Contoh: 1500000"><button class="btn g" id="saveBudget" type="button">Simpan</button></div><p class="hint" id="budgetStatus" aria-live="polite">Anggaran disimpan di perangkat ini.</p><div class="budget-track" aria-hidden="true"><i id="budgetBar"></i></div></div></div>
 
 </section>
 
@@ -404,9 +413,9 @@ function renderSum(){
   records.forEach(function(e){var i=CATS.indexOf(e.cat);if(i>=0){totals[i].amount+=Number(e.amt)||0;all_+=Number(e.amt)||0}});
   if(!records.length||!all_){$("sum").innerHTML='<div class="empty"><b>Belum ada ringkasan</b>Ringkasan kategori muncul setelah kamu mencatat pengeluaran.</div>';return}
   var ranked=totals.filter(function(x){return x.amount>0}).sort(function(a,b){return b.amount-a.amount}),visible=ranked.slice(0,5),others=ranked.slice(5).reduce(function(a,x){return a+x.amount},0);if(others)visible.push({name:"Kategori lainnya",amount:others,index:-1});
-  var circumference=2*Math.PI*68,offset=0,segments=visible.map(function(x){var length=x.amount/all_*circumference,stroke=x.index>=0?CC[x.index]:"#a9afc4",circle='<circle cx="100" cy="100" r="68" fill="none" stroke="'+stroke+'" stroke-width="25" stroke-dasharray="'+length.toFixed(2)+' '+(circumference-length).toFixed(2)+'" stroke-dashoffset="'+(-offset).toFixed(2)+'" transform="rotate(-90 100 100)"/>';offset+=length;return circle}).join("");
-  var legend=visible.map(function(x){var color=x.index>=0?CC[x.index]:"#a9afc4";return'<div class="pie-item"><i class="pie-dot" style="background:'+color+'"></i><span class="pie-name">'+esc(x.name)+'</span><span class="pie-value">'+rp(x.amount)+' · '+(x.amount/all_*100).toFixed(0)+'%</span></div>'}).join("");
-  $("sum").innerHTML='<div class="chart-layout"><div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="Diagram pengeluaran per kategori">'+segments+'<text x="100" y="94" text-anchor="middle" fill="var(--mu)" font-size="11">Total</text><text x="100" y="116" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">'+esc(rp(all_))+'</text></svg></div><div class="pie-legend">'+legend+'</div></div><div class="tot"><span>Total periode</span><span class="mono">'+rp(all_)+'</span></div>';
+  var maxAmount=visible[0].amount;
+  var rows=visible.map(function(x){var share=x.amount/all_*100,width=x.amount/maxAmount*100;return'<div class="spend-row" role="listitem" aria-label="'+esc(x.name)+', '+rp(x.amount)+', '+share.toFixed(0)+' persen dari total"><div class="spend-meta"><span class="spend-name">'+esc(x.name)+'</span><span class="spend-amount">'+rp(x.amount)+'</span></div><div class="spend-track" aria-hidden="true"><i style="width:'+width.toFixed(1)+'%"></i></div><div class="spend-share">'+share.toFixed(0)+'% dari total</div></div>'}).join("");
+  $("sum").innerHTML='<div class="spend-list" role="list" aria-label="Pengeluaran menurut kategori">'+rows+'</div><div class="tot"><span>Total periode</span><span class="mono">'+rp(all_)+'</span></div>';
 }
 function emptyList(){var filtered=$("searchHistory").value||$("filterCategory").value||$("filterPayment").value||$("filterFrom").value||$("filterTo").value;if(filtered)return'<div class="empty"><b>Catatan tidak ditemukan</b>Coba ubah kata pencarian atau filter.</div>';return exps.length?'<div class="empty"><b>Tidak ada catatan di periode ini</b>Ganti periode di bagian Ringkasan untuk melihat catatan lain.</div>':'<div class="empty"><b>Belum ada pengeluaran</b>Tulis pengeluaran pertama di kolom atas.</div>'}
 function loadErrorMarkup(label){return'<div class="empty" role="alert"><b>'+label+' gagal dimuat</b><p>Periksa koneksi internet, lalu coba lagi.</p><button class="btn g sm" type="button" data-retry-expenses>Coba lagi</button></div>'}
@@ -540,6 +549,7 @@ $("tabs").onclick=function(e){
 };
 $("per").onchange=function(){renderSum();renderList()};
 setNow();
+$("monthMark").textContent=new Date().toLocaleDateString("id-ID",{month:"long",year:"numeric"});
 renderAll();
 db.auth.getSession().then(function(result){currentUser=result.data.session?result.data.session.user:null;showApp(!!currentUser);if(currentUser)loadExpenses();});
 </script>
